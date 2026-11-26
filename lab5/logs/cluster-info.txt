@@ -1,0 +1,20 @@
+﻿PS> docker info
+
+ Server Version: 29.5.2
+ Operating System: Docker Desktop (containerized)
+ CPUs: 12
+ Total Memory: 7.429GiB
+ Name: docker-desktop
+
+
+
+PS> kubectl cluster-info
+Kubernetes control plane is running at https://127.0.0.1:59699
+CoreDNS is running at https://127.0.0.1:59699/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+
+PS> kubectl get nodes -o wide
+NAME                    STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                      CONTAINER-RUNTIME
+desktop-control-plane   Ready    control-plane   10m   v1.34.3   172.21.0.2    <none>        Debian GNU/Linux 12 (bookworm)   6.18.40.1-microsoft-standard-WSL2   containerd://2.2.0
+

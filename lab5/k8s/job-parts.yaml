@@ -1,0 +1,184 @@
+﻿# Параллельный расчёт по 4 частям файла (merge — отдельно: job-merge.yaml)
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pairs-part-0
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: pairs-part
+        part: "0"
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pairs
+          image: docker.io/library/lab5-pairs:1.0
+          imagePullPolicy: Never
+          env:
+            - name: INPUT
+              value: s3
+            - name: S3_ENDPOINT
+              value: http://rustfs:9000
+            - name: S3_ACCESS_KEY
+              value: hhadmin
+            - name: S3_SECRET_KEY
+              value: hhadmin-secret
+            - name: S3_BUCKET
+              value: hh-lake
+            - name: S3_KEY
+              value: raw/it_vacancies_2024.csv
+            - name: PART_ID
+              value: "0"
+            - name: BYTE_START
+              value: "0"
+            - name: BYTE_END
+              value: "211904845"
+            - name: OUT_PREFIX
+              value: results/frontend
+          resources:
+            requests:
+              cpu: 200m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 384Mi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pairs-part-1
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: pairs-part
+        part: "1"
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pairs
+          image: docker.io/library/lab5-pairs:1.0
+          imagePullPolicy: Never
+          env:
+            - name: INPUT
+              value: s3
+            - name: S3_ENDPOINT
+              value: http://rustfs:9000
+            - name: S3_ACCESS_KEY
+              value: hhadmin
+            - name: S3_SECRET_KEY
+              value: hhadmin-secret
+            - name: S3_BUCKET
+              value: hh-lake
+            - name: S3_KEY
+              value: raw/it_vacancies_2024.csv
+            - name: PART_ID
+              value: "1"
+            - name: BYTE_START
+              value: "211904846"
+            - name: BYTE_END
+              value: "423809691"
+            - name: OUT_PREFIX
+              value: results/frontend
+          resources:
+            requests:
+              cpu: 200m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 384Mi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pairs-part-2
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: pairs-part
+        part: "2"
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pairs
+          image: docker.io/library/lab5-pairs:1.0
+          imagePullPolicy: Never
+          env:
+            - name: INPUT
+              value: s3
+            - name: S3_ENDPOINT
+              value: http://rustfs:9000
+            - name: S3_ACCESS_KEY
+              value: hhadmin
+            - name: S3_SECRET_KEY
+              value: hhadmin-secret
+            - name: S3_BUCKET
+              value: hh-lake
+            - name: S3_KEY
+              value: raw/it_vacancies_2024.csv
+            - name: PART_ID
+              value: "2"
+            - name: BYTE_START
+              value: "423809692"
+            - name: BYTE_END
+              value: "635714537"
+            - name: OUT_PREFIX
+              value: results/frontend
+          resources:
+            requests:
+              cpu: 200m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 384Mi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pairs-part-3
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: pairs-part
+        part: "3"
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pairs
+          image: docker.io/library/lab5-pairs:1.0
+          imagePullPolicy: Never
+          env:
+            - name: INPUT
+              value: s3
+            - name: S3_ENDPOINT
+              value: http://rustfs:9000
+            - name: S3_ACCESS_KEY
+              value: hhadmin
+            - name: S3_SECRET_KEY
+              value: hhadmin-secret
+            - name: S3_BUCKET
+              value: hh-lake
+            - name: S3_KEY
+              value: raw/it_vacancies_2024.csv
+            - name: PART_ID
+              value: "3"
+            - name: BYTE_START
+              value: "635714538"
+            - name: BYTE_END
+              value: "847619383"
+            - name: OUT_PREFIX
+              value: results/frontend
+          resources:
+            requests:
+              cpu: 200m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 384Mi
