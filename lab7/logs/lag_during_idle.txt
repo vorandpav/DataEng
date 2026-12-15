@@ -1,0 +1,4 @@
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+decision-service vacancies       0          78              150             72              -               -               -
+Consumer group 'decision-service' has no active members.

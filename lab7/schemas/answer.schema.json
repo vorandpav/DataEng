@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Answer",
+  "description": "Сообщение топика answers: результат анализа одной вакансии",
+  "type": "object",
+  "required": ["vacancy_id", "grade", "work_format", "model", "answered_at"],
+  "additionalProperties": false,
+  "properties": {
+    "vacancy_id": {"type": "integer", "description": "Номер вакансии"},
+    "grade": {
+      "type": "string",
+      "enum": ["junior", "middle", "senior", "lead", "unknown"],
+      "description": "Грейд; unknown допустим только в regex-варианте"
+    },
+    "work_format": {
+      "type": "string",
+      "enum": ["офис", "гибрид", "удалённо", "не указано"],
+      "description": "Формат работы"
+    },
+    "model": {"type": "string", "description": "Название использованной модели"},
+    "answered_at": {
+      "type": "string",
+      "description": "Время ответа, ISO 8601, например 2026-12-10T19:05:00",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"
+    }
+  }
+}
